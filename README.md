@@ -16,11 +16,7 @@ Brain captures, preserves and retrieves meaningful project context so you can sw
 
 **The north star: effortless project continuity, not another system to maintain.**
 
-```mermaid
-flowchart LR
-    A[Capture] --> B[Preserve] --> C[Retrieve] --> D[Resume]
-    D -.-> A
-```
+![Capture → Preserve → Retrieve → Resume, then back to Capture.](docs/assets/brain-flowchart.svg)
 
 ## Capabilities
 
