@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="106" viewBox="0 0 520 106" role="img" aria-labelledby="title desc">
+  <title id="title">The Brain workflow</title>
+  <desc id="desc">Capture, Preserve, Retrieve, Resume, then back to Capture.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#168579"/>
+    </marker>
+  </defs>
+  <g fill="#101a29" stroke="#168579" stroke-width="1.5">
+    <rect x="8" y="12" width="108" height="44" rx="9"/>
+    <rect x="140" y="12" width="108" height="44" rx="9"/>
+    <rect x="272" y="12" width="108" height="44" rx="9"/>
+    <rect x="404" y="12" width="108" height="44" rx="9"/>
+  </g>
+  <g fill="none" stroke="#168579" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M116 34H138"/>
+    <path d="M248 34H270"/>
+    <path d="M380 34H402"/>
+    <path d="M458 56V74Q458 88 444 88H76Q62 88 62 74V58" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+    <text x="62" y="40">Capture</text>
+    <text x="194" y="40">Preserve</text>
+    <text x="326" y="40">Retrieve</text>
+    <text x="458" y="40">Resume</text>
+  </g>
+</svg>
