@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from brain.core import Brain, EXCLUDED, SECRET, TEXT, read, validate, write
 
 BASE = Path(__file__).resolve().parents[1]
-SOURCE = Path('~/Setup Fedora')
+SOURCE = Path(os.environ.get('BRAIN_FEDORA_SOURCE', '~/Setup Fedora')).expanduser()
 ROOT = BASE / 'Project-Brain'
 REVIEW = ROOT / 'reviews' / 'fedora-first-ingestion'
 BUDGETS = dict(max_files=10000, max_file_bytes=8388608, max_total_bytes=67108864, max_seconds=180)

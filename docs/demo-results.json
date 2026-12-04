@@ -1,13 +1,14 @@
 {
-  "source_project": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
-  "target_project": "15e021e2-8c29-4b9e-bf2f-70c4d21af1ae",
+  "source_project": "696f519a-877a-4add-b37d-3cc05e729958",
+  "target_project": "6678613b-ea40-459e-b7e6-42fffa9fb1d2",
   "first_ingestion_metrics": {
     "files_seen": 5,
     "bytes_read": 308,
     "extractions": 3,
     "cache_hits": 0,
     "model_calls": 0,
-    "elapsed_seconds": 0.000524
+    "elapsed_seconds": 0.001867,
+    "consolidated_records": 0
   },
   "unchanged_ingestion_metrics": {
     "files_seen": 5,
@@ -15,7 +16,8 @@
     "extractions": 0,
     "cache_hits": 3,
     "model_calls": 0,
-    "elapsed_seconds": 0.000325
+    "elapsed_seconds": 0.000373,
+    "consolidated_records": 0
   },
   "source_removed_fixture_only": true,
   "retrieval_after_removal": true,
@@ -26,13 +28,13 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "init"
       ],
       "exit_code": 0,
       "result": {
-        "brain": "~/The Brain/Project-Brain",
-        "schema_version": 1
+        "brain": "/home/user/The-Brain/Project-Brain",
+        "schema_version": 4
       }
     },
     {
@@ -41,17 +43,17 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "doctor"
       ],
       "exit_code": 0,
       "result": {
-        "python": "3.14.8",
+        "python": "3.13.18",
         "ai_available": false,
         "model_availability_verified": false,
         "reason": "No executable AI adapter installed. Model names are configurable placeholders, not availability claims.",
         "network_submission": false,
-        "extraction": "deterministic-1"
+        "extraction": "deterministic-4"
       }
     },
     {
@@ -60,27 +62,46 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "ingest",
-        "/tmp/project-brain-demo-iwbk9maf/original"
+        "/tmp/project-brain-demo-tps82sot/original"
       ],
       "exit_code": 0,
       "result": {
-        "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
-        "snapshot": "c9fda8a7-a119-4f23-a8c9-085f5ad79978",
+        "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
+        "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+        "snapshot": "b56e08e6-8d25-4600-85f8-2c925e1dcd07",
+        "observation_only": false,
         "metrics": {
           "files_seen": 5,
           "bytes_read": 308,
           "extractions": 3,
           "cache_hits": 0,
           "model_calls": 0,
-          "elapsed_seconds": 0.000524
+          "elapsed_seconds": 0.001867,
+          "consolidated_records": 0
         },
         "records": 3,
+        "capture": {
+          "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+          "attempted_at": 1796356855.4305396,
+          "finished_at": 1796356855.4324424,
+          "state": "complete"
+        },
         "report": {
-          "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+          "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
+          "snapshot": "b56e08e6-8d25-4600-85f8-2c925e1dcd07",
           "classification": "knowledge-only",
+          "goal": "preserve_useful_knowledge_before_intentional_discard",
+          "knowledge_retirement_ready": false,
+          "assessment": "review_required",
+          "blockers": [
+            "Active snapshot requires a substantive knowledge/omission review and retained-evidence checks"
+          ],
+          "review": null,
           "verified_recoverable_source_archive": false,
+          "source_recovery_required": false,
+          "deletion_authorized": false,
           "records_preserved": 3,
           "evidence_blobs_retained": 3,
           "omitted": [
@@ -88,21 +109,23 @@
               "path": ".env",
               "reason": "sensitive filename; content not retained",
               "size": 29,
+              "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
               "status": "sensitive"
             },
             {
               "path": "asset.bin",
               "reason": "format not interpreted or retained",
               "size": 2,
+              "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
               "status": "unsupported"
             }
           ],
           "coverage_warnings": [],
           "limitations": [
-            "Only selected UTF-8 evidence is retained. No complete source archive exists.",
-            "Binary assets, dependencies, Git history and omitted materials cannot be reconstructed.",
-            "Extraction does not prove correctness or capture every decision. Review retained evidence before retirement.",
-            "Removing the source can lose working functionality, history, assets and secrets. This command never deletes or moves sources."
+            "Readiness means reviewed useful knowledge survives intentional source disposal; it does not quantify a percentage of all important knowledge.",
+            "Documented outcomes remain documented claims unless independently verified.",
+            "Known omissions and bounded extraction remain visible; full source recovery is a separate optional objective.",
+            "This assessment never deletes sources or grants deletion permission."
           ]
         }
       }
@@ -113,27 +136,46 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "ingest",
-        "/tmp/project-brain-demo-iwbk9maf/original"
+        "/tmp/project-brain-demo-tps82sot/original"
       ],
       "exit_code": 0,
       "result": {
-        "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
-        "snapshot": "6789105d-1119-4eb2-a5cd-08c512c669f5",
+        "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
+        "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+        "snapshot": "b8cb94ff-8b87-4784-94d4-75a6d7ecc30d",
+        "observation_only": true,
         "metrics": {
           "files_seen": 5,
           "bytes_read": 308,
           "extractions": 0,
           "cache_hits": 3,
           "model_calls": 0,
-          "elapsed_seconds": 0.000325
+          "elapsed_seconds": 0.000373,
+          "consolidated_records": 0
         },
         "records": 3,
+        "capture": {
+          "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+          "attempted_at": 1796356855.4857109,
+          "finished_at": 1796356855.4861116,
+          "state": "complete"
+        },
         "report": {
-          "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+          "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
+          "snapshot": "b8cb94ff-8b87-4784-94d4-75a6d7ecc30d",
           "classification": "knowledge-only",
+          "goal": "preserve_useful_knowledge_before_intentional_discard",
+          "knowledge_retirement_ready": false,
+          "assessment": "review_required",
+          "blockers": [
+            "Active snapshot requires a substantive knowledge/omission review and retained-evidence checks"
+          ],
+          "review": null,
           "verified_recoverable_source_archive": false,
+          "source_recovery_required": false,
+          "deletion_authorized": false,
           "records_preserved": 3,
           "evidence_blobs_retained": 3,
           "omitted": [
@@ -141,21 +183,23 @@
               "path": ".env",
               "reason": "sensitive filename; content not retained",
               "size": 29,
+              "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
               "status": "sensitive"
             },
             {
               "path": "asset.bin",
               "reason": "format not interpreted or retained",
               "size": 2,
+              "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
               "status": "unsupported"
             }
           ],
           "coverage_warnings": [],
           "limitations": [
-            "Only selected UTF-8 evidence is retained. No complete source archive exists.",
-            "Binary assets, dependencies, Git history and omitted materials cannot be reconstructed.",
-            "Extraction does not prove correctness or capture every decision. Review retained evidence before retirement.",
-            "Removing the source can lose working functionality, history, assets and secrets. This command never deletes or moves sources."
+            "Readiness means reviewed useful knowledge survives intentional source disposal; it does not quantify a percentage of all important knowledge.",
+            "Documented outcomes remain documented claims unless independently verified.",
+            "Known omissions and bounded extraction remain visible; full source recovery is a separate optional objective.",
+            "This assessment never deletes sources or grants deletion permission."
           ]
         }
       }
@@ -166,9 +210,9 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "context",
-        "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+        "696f519a-877a-4add-b37d-3cc05e729958",
         "SQLite database locking"
       ],
       "exit_code": 0,
@@ -178,7 +222,7 @@
           "constraints": [
             "Environment and version compatibility require explicit review"
           ],
-          "created_at": 1793509408.7755504,
+          "created_at": 1796356855.4321275,
           "evidence": {
             "end_line": 3,
             "path": "README.md",
@@ -187,21 +231,35 @@
           },
           "evidence_status": "historical_record",
           "freshness": "unreviewed",
-          "id": "bd915aedf4a767b1306adf7ebe0ff838d7eb8103daa1a09fcc6287d89b8f0688",
+          "id": "48faeaf48c63fbaf0f7f602327b38dddaf46ce88b78f3b49328dd7c5bfbaf3a6",
+          "knowledge_kinds": [
+            "decision",
+            "solution",
+            "limitation"
+          ],
           "limitations": [
             "Source excerpt; claims and outcomes have not been independently tested",
-            "Extraction may omit relevant surrounding context"
+            "Lexical selection is limited to 128 windows per file, 24 lines and 1800 characters per window; surrounding context may be omitted"
           ],
-          "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+          "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
           "relationships": [],
           "reuse_candidate": true,
           "reuse_eligibility": "private_pending_approval",
+          "source_role": "documented_claim",
           "statement": "# Decision: SQLite retry\nSolution: bounded retry handles SQLite database locking during transient contention.\nLimitation: never retry permanent corruption. Outcome is documented, not independently verified.",
           "subject": "README.md:1",
           "technologies": [],
+          "observation": {
+            "observed_at": 1796356855.485952,
+            "status": "observed",
+            "extracted_at": 1796356855.4321275,
+            "claim_review": "not established by capture"
+          },
           "score": 1.0,
-          "why": "Task terms match: database, locking, sqlite; same project",
-          "precedence": "Current project requirements override this historical evidence; resolve conflicts before use."
+          "why": "same project",
+          "precedence": "Reviewed explicit relationships applied; verify changeable claims.",
+          "retrieval_state": "current candidate",
+          "reviewed_replacement": false
         }
       ]
     },
@@ -211,10 +269,10 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "promote",
-        "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
-        "bd915aedf4a767b1306adf7ebe0ff838d7eb8103daa1a09fcc6287d89b8f0688",
+        "696f519a-877a-4add-b37d-3cc05e729958",
+        "48faeaf48c63fbaf0f7f602327b38dddaf46ce88b78f3b49328dd7c5bfbaf3a6",
         "--approve-sharing",
         "--technology",
         "sqlite",
@@ -224,15 +282,15 @@
       "exit_code": 0,
       "result": {
         "schema_version": 1,
-        "record_id": "bd915aedf4a767b1306adf7ebe0ff838d7eb8103daa1a09fcc6287d89b8f0688",
-        "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+        "record_id": "48faeaf48c63fbaf0f7f602327b38dddaf46ce88b78f3b49328dd7c5bfbaf3a6",
+        "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
         "evidence_sha256": "48772f331fc43857f5b9f9cfdb5b4d2d103a110680ac023cd369190810d24d10",
         "technologies": [
           "sqlite"
         ],
         "rationale": "Reviewed as documented bounded retry advice; target must check error class",
-        "approved_at": 1793509408.900616,
-        "review_after": 1801285408.9006162,
+        "approved_at": 1796356855.5938902,
+        "review_after": 1804132855.5938907,
         "permission": "shared",
         "evidence_status": "historical_record"
       }
@@ -243,36 +301,55 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "ingest",
-        "/tmp/project-brain-demo-iwbk9maf/new-project"
+        "/tmp/project-brain-demo-tps82sot/new-project"
       ],
       "exit_code": 0,
       "result": {
-        "project_id": "15e021e2-8c29-4b9e-bf2f-70c4d21af1ae",
-        "snapshot": "9e358466-b929-4ed1-b498-bcb9e1cc1bd0",
+        "project_id": "6678613b-ea40-459e-b7e6-42fffa9fb1d2",
+        "source_id": "b019af3b-928b-42ed-b431-5bc97f0f5c39",
+        "snapshot": "837d5c72-4ccc-41dd-80e5-a6e9115b03ff",
+        "observation_only": false,
         "metrics": {
           "files_seen": 1,
           "bytes_read": 31,
           "extractions": 1,
           "cache_hits": 0,
           "model_calls": 0,
-          "elapsed_seconds": 0.000282
+          "elapsed_seconds": 0.001336,
+          "consolidated_records": 0
         },
         "records": 1,
+        "capture": {
+          "source_id": "b019af3b-928b-42ed-b431-5bc97f0f5c39",
+          "attempted_at": 1796356855.6554976,
+          "finished_at": 1796356855.6568654,
+          "state": "complete"
+        },
         "report": {
-          "project_id": "15e021e2-8c29-4b9e-bf2f-70c4d21af1ae",
+          "project_id": "6678613b-ea40-459e-b7e6-42fffa9fb1d2",
+          "snapshot": "837d5c72-4ccc-41dd-80e5-a6e9115b03ff",
           "classification": "knowledge-only",
+          "goal": "preserve_useful_knowledge_before_intentional_discard",
+          "knowledge_retirement_ready": false,
+          "assessment": "review_required",
+          "blockers": [
+            "Active snapshot requires a substantive knowledge/omission review and retained-evidence checks"
+          ],
+          "review": null,
           "verified_recoverable_source_archive": false,
+          "source_recovery_required": false,
+          "deletion_authorized": false,
           "records_preserved": 1,
           "evidence_blobs_retained": 1,
           "omitted": [],
           "coverage_warnings": [],
           "limitations": [
-            "Only selected UTF-8 evidence is retained. No complete source archive exists.",
-            "Binary assets, dependencies, Git history and omitted materials cannot be reconstructed.",
-            "Extraction does not prove correctness or capture every decision. Review retained evidence before retirement.",
-            "Removing the source can lose working functionality, history, assets and secrets. This command never deletes or moves sources."
+            "Readiness means reviewed useful knowledge survives intentional source disposal; it does not quantify a percentage of all important knowledge.",
+            "Documented outcomes remain documented claims unless independently verified.",
+            "Known omissions and bounded extraction remain visible; full source recovery is a separate optional objective.",
+            "This assessment never deletes sources or grants deletion permission."
           ]
         }
       }
@@ -283,9 +360,9 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "context",
-        "15e021e2-8c29-4b9e-bf2f-70c4d21af1ae",
+        "6678613b-ea40-459e-b7e6-42fffa9fb1d2",
         "SQLite database locking",
         "--technology",
         "sqlite"
@@ -297,7 +374,7 @@
           "constraints": [
             "Environment and version compatibility require explicit review"
           ],
-          "created_at": 1793509408.7755504,
+          "created_at": 1796356855.4321275,
           "evidence": {
             "end_line": 3,
             "path": "README.md",
@@ -306,21 +383,35 @@
           },
           "evidence_status": "historical_record",
           "freshness": "unreviewed",
-          "id": "bd915aedf4a767b1306adf7ebe0ff838d7eb8103daa1a09fcc6287d89b8f0688",
+          "id": "48faeaf48c63fbaf0f7f602327b38dddaf46ce88b78f3b49328dd7c5bfbaf3a6",
+          "knowledge_kinds": [
+            "decision",
+            "solution",
+            "limitation"
+          ],
           "limitations": [
             "Source excerpt; claims and outcomes have not been independently tested",
-            "Extraction may omit relevant surrounding context"
+            "Lexical selection is limited to 128 windows per file, 24 lines and 1800 characters per window; surrounding context may be omitted"
           ],
-          "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+          "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
           "relationships": [],
           "reuse_candidate": true,
           "reuse_eligibility": "private_pending_approval",
+          "source_role": "documented_claim",
           "statement": "# Decision: SQLite retry\nSolution: bounded retry handles SQLite database locking during transient contention.\nLimitation: never retry permanent corruption. Outcome is documented, not independently verified.",
           "subject": "README.md:1",
           "technologies": [],
+          "observation": {
+            "observed_at": 1796356855.485952,
+            "status": "observed",
+            "extracted_at": 1796356855.4321275,
+            "claim_review": "not established by capture"
+          },
           "score": 1.0,
-          "why": "Task terms match: database, locking, sqlite; explicit sharing approval and declared technology compatibility",
-          "precedence": "Current project requirements override this historical evidence; resolve conflicts before use."
+          "why": "explicit sharing approval",
+          "precedence": "Reviewed explicit relationships applied; verify changeable claims.",
+          "retrieval_state": "current candidate",
+          "reviewed_replacement": false
         }
       ]
     },
@@ -330,7 +421,7 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "search",
         "orchard confidential launch",
         "--technology",
@@ -345,7 +436,7 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "search",
         "SQLite museum painting",
         "--technology",
@@ -360,67 +451,126 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "status",
-        "6f15f6e6-f5b0-402f-9a69-49a225f04cbf"
+        "696f519a-877a-4add-b37d-3cc05e729958"
       ],
       "exit_code": 0,
       "result": {
         "ai": {
           "available": false,
-          "reason": "No model execution adapter configured; deterministic excerpts only"
+          "reason": "No model execution adapter configured; lexically prioritized excerpts only"
         },
+        "capture": {
+          "attempted_at": 1796356855.4857109,
+          "finished_at": 1796356855.4861116,
+          "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+          "state": "complete"
+        },
+        "consolidation": [],
         "coverage_warnings": [],
-        "created_at": 1793509408.8190043,
-        "extractor": "deterministic-1",
+        "created_at": 1796356855.4861019,
+        "excluded_paths": [],
+        "extractor": "deterministic-4",
         "files": [
           {
+            "configuration_revision": 1,
+            "observed_at": 1796356855.485952,
             "path": "README.md",
             "sha256": "48772f331fc43857f5b9f9cfdb5b4d2d103a110680ac023cd369190810d24d10",
             "size": 207,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
             "status": "retained"
           },
           {
             "path": ".env",
             "reason": "sensitive filename; content not retained",
             "size": 29,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
             "status": "sensitive"
           },
           {
             "path": "asset.bin",
             "reason": "format not interpreted or retained",
             "size": 2,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
             "status": "unsupported"
           },
           {
+            "configuration_revision": 1,
+            "observed_at": 1796356855.4860458,
             "path": "private.md",
             "sha256": "b8ba17c368b1befa544a4d0173d11e24789d72a5941c57b10fbe3cad533009f7",
             "size": 57,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
             "status": "retained"
           },
           {
+            "configuration_revision": 1,
+            "observed_at": 1796356855.4860823,
             "path": "pyproject.toml",
             "sha256": "75035a312ee0b79a5d3af914c6d323f85f59a530b257a5ddaf98512ead6be6c1",
             "size": 44,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
             "status": "retained"
           }
         ],
-        "id": "6789105d-1119-4eb2-a5cd-08c512c669f5",
+        "historical": false,
+        "id": "b8cb94ff-8b87-4784-94d4-75a6d7ecc30d",
         "metrics": {
           "bytes_read": 308,
           "cache_hits": 3,
-          "elapsed_seconds": 0.000325,
+          "consolidated_records": 0,
+          "elapsed_seconds": 0.000373,
           "extractions": 0,
           "files_seen": 5,
           "model_calls": 0
         },
-        "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+        "parent_snapshot": "b56e08e6-8d25-4600-85f8-2c925e1dcd07",
+        "processing_budgets": {
+          "max_file_bytes": 262144,
+          "max_files": 10000,
+          "max_seconds": 60,
+          "max_total_bytes": 16777216
+        },
+        "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
         "project_types": [
           "Python"
         ],
+        "relations": [],
         "schema_version": 1,
+        "source_configurations": {
+          "6d515a3b-34e9-413b-a25e-4fdc23ee674f": {
+            "configuration": {
+              "budgets": {
+                "max_file_bytes": 262144,
+                "max_files": 10000,
+                "max_seconds": 60,
+                "max_total_bytes": 16777216
+              },
+              "enabled": false,
+              "excluded_paths": [],
+              "historical": false,
+              "revision": 1
+            },
+            "id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+            "kind": "local_directory",
+            "location": "/tmp/project-brain-demo-tps82sot/original",
+            "prefix": "",
+            "project_id": "696f519a-877a-4add-b37d-3cc05e729958"
+          }
+        },
+        "source_health": {
+          "6d515a3b-34e9-413b-a25e-4fdc23ee674f": {
+            "attempted_at": 1796356855.4857109,
+            "finished_at": 1796356855.4861116,
+            "last_complete_at": 1796356855.4861116,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+            "state": "complete"
+          }
+        },
         "search_index": {
-          "8e949f0f3cde40266d8ea8cc918776148a2caa4c39bd019148f9b36847ca29ef": [
+          "191517a20aaeeea1cc8c7f49730edf5be1fa9f59a223e3949993a6b115334893": [
             "confidential",
             "customers.",
             "internal",
@@ -428,7 +578,7 @@
             "orchard",
             "plans"
           ],
-          "bd915aedf4a767b1306adf7ebe0ff838d7eb8103daa1a09fcc6287d89b8f0688": [
+          "48faeaf48c63fbaf0f7f602327b38dddaf46ce88b78f3b49328dd7c5bfbaf3a6": [
             "bounded",
             "contention.",
             "corruption.",
@@ -450,7 +600,7 @@
             "transient",
             "verified."
           ],
-          "ce90be2e9e60540b383bbe9db9daa69ccf817f08e7cd554c0ee4295250e4e7ed": [
+          "7bc933c5e805de4c61ef2af546d4569fc26705c9ca1c100d49abaf5ea168d907": [
             "1.0",
             "name",
             "original",
@@ -466,14 +616,15 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "validate",
-        "6f15f6e6-f5b0-402f-9a69-49a225f04cbf"
+        "696f519a-877a-4add-b37d-3cc05e729958"
       ],
       "exit_code": 0,
       "result": {
         "valid": true,
-        "records": 3
+        "records": 3,
+        "relationship_warnings": []
       }
     },
     {
@@ -482,12 +633,12 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "summary",
-        "6f15f6e6-f5b0-402f-9a69-49a225f04cbf"
+        "696f519a-877a-4add-b37d-3cc05e729958"
       ],
       "exit_code": 0,
-      "result": "# original\n\nProject ID: 6f15f6e6-f5b0-402f-9a69-49a225f04cbf\n\nDeterministic excerpts, not verified conclusions.\n\n## README.md:1\n# Decision: SQLite retry\nSolution: bounded retry handles SQLite database locking during transient contention.\nLimitation: never retry permanent corruption. Outcome is documented, not independently verified.\nEvidence: README.md:1 (historical_record)\n\n## private.md:1\nInternal confidential launch plans for orchard customers.\nEvidence: private.md:1 (historical_record)\n\n## pyproject.toml:1\n[project]\nname = \"original\"\nversion = \"1.0\"\nEvidence: pyproject.toml:1 (observed_implementation)\n\n## Retirement readiness\nKnowledge-only. No complete recoverable source archive exists.\n{\n  \"project_id\": \"6f15f6e6-f5b0-402f-9a69-49a225f04cbf\",\n  \"classification\": \"knowledge-only\",\n  \"verified_recoverable_source_archive\": false,\n  \"records_preserved\": 3,\n  \"evidence_blobs_retained\": 3,\n  \"omitted\": [\n    {\n      \"path\": \".env\",\n      \"reason\": \"sensitive filename; content not retained\",\n      \"size\": 29,\n      \"status\": \"sensitive\"\n    },\n    {\n      \"path\": \"asset.bin\",\n      \"reason\": \"format not interpreted or retained\",\n      \"size\": 2,\n      \"status\": \"unsupported\"\n    }\n  ],\n  \"coverage_warnings\": [],\n  \"limitations\": [\n    \"Only selected UTF-8 evidence is retained. No complete source archive exists.\",\n    \"Binary assets, dependencies, Git history and omitted materials cannot be reconstructed.\",\n    \"Extraction does not prove correctness or capture every decision. Review retained evidence before retirement.\",\n    \"Removing the source can lose working functionality, history, assets and secrets. This command never deletes or moves sources.\"\n  ]\n}\n"
+      "result": "# original\n\nProject ID: 696f519a-877a-4add-b37d-3cc05e729958\n\nDeterministic excerpts, not verified conclusions.\n\n## README.md:1\n# Decision: SQLite retry\nSolution: bounded retry handles SQLite database locking during transient contention.\nLimitation: never retry permanent corruption. Outcome is documented, not independently verified.\nEvidence: README.md:1 (historical_record)\n\n## private.md:1\nInternal confidential launch plans for orchard customers.\nEvidence: private.md:1 (historical_record)\n\n## pyproject.toml:1\n[project]\nname = \"original\"\nversion = \"1.0\"\nEvidence: pyproject.toml:1 (historical_record)\n\n## Retirement readiness\nKnowledge-only. No complete recoverable source archive exists.\n{\n  \"project_id\": \"696f519a-877a-4add-b37d-3cc05e729958\",\n  \"snapshot\": \"b8cb94ff-8b87-4784-94d4-75a6d7ecc30d\",\n  \"classification\": \"knowledge-only\",\n  \"goal\": \"preserve_useful_knowledge_before_intentional_discard\",\n  \"knowledge_retirement_ready\": false,\n  \"assessment\": \"review_required\",\n  \"blockers\": [\n    \"Active snapshot requires a substantive knowledge/omission review and retained-evidence checks\"\n  ],\n  \"review\": null,\n  \"verified_recoverable_source_archive\": false,\n  \"source_recovery_required\": false,\n  \"deletion_authorized\": false,\n  \"records_preserved\": 3,\n  \"evidence_blobs_retained\": 3,\n  \"omitted\": [\n    {\n      \"path\": \".env\",\n      \"reason\": \"sensitive filename; content not retained\",\n      \"size\": 29,\n      \"source_id\": \"6d515a3b-34e9-413b-a25e-4fdc23ee674f\",\n      \"status\": \"sensitive\"\n    },\n    {\n      \"path\": \"asset.bin\",\n      \"reason\": \"format not interpreted or retained\",\n      \"size\": 2,\n      \"source_id\": \"6d515a3b-34e9-413b-a25e-4fdc23ee674f\",\n      \"status\": \"unsupported\"\n    }\n  ],\n  \"coverage_warnings\": [],\n  \"limitations\": [\n    \"Readiness means reviewed useful knowledge survives intentional source disposal; it does not quantify a percentage of all important knowledge.\",\n    \"Documented outcomes remain documented claims unless independently verified.\",\n    \"Known omissions and bounded extraction remain visible; full source recovery is a separate optional objective.\",\n    \"This assessment never deletes sources or grants deletion permission.\"\n  ]\n}\n"
     },
     {
       "command": [
@@ -495,15 +646,25 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "retire-check",
-        "6f15f6e6-f5b0-402f-9a69-49a225f04cbf"
+        "696f519a-877a-4add-b37d-3cc05e729958"
       ],
       "exit_code": 0,
       "result": {
-        "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+        "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
+        "snapshot": "b8cb94ff-8b87-4784-94d4-75a6d7ecc30d",
         "classification": "knowledge-only",
+        "goal": "preserve_useful_knowledge_before_intentional_discard",
+        "knowledge_retirement_ready": false,
+        "assessment": "review_required",
+        "blockers": [
+          "Active snapshot requires a substantive knowledge/omission review and retained-evidence checks"
+        ],
+        "review": null,
         "verified_recoverable_source_archive": false,
+        "source_recovery_required": false,
+        "deletion_authorized": false,
         "records_preserved": 3,
         "evidence_blobs_retained": 3,
         "omitted": [
@@ -511,21 +672,23 @@
             "path": ".env",
             "reason": "sensitive filename; content not retained",
             "size": 29,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
             "status": "sensitive"
           },
           {
             "path": "asset.bin",
             "reason": "format not interpreted or retained",
             "size": 2,
+            "source_id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
             "status": "unsupported"
           }
         ],
         "coverage_warnings": [],
         "limitations": [
-          "Only selected UTF-8 evidence is retained. No complete source archive exists.",
-          "Binary assets, dependencies, Git history and omitted materials cannot be reconstructed.",
-          "Extraction does not prove correctness or capture every decision. Review retained evidence before retirement.",
-          "Removing the source can lose working functionality, history, assets and secrets. This command never deletes or moves sources."
+          "Readiness means reviewed useful knowledge survives intentional source disposal; it does not quantify a percentage of all important knowledge.",
+          "Documented outcomes remain documented claims unless independently verified.",
+          "Known omissions and bounded extraction remain visible; full source recovery is a separate optional objective.",
+          "This assessment never deletes sources or grants deletion permission."
         ]
       }
     },
@@ -535,13 +698,13 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "archive-evidence",
-        "6f15f6e6-f5b0-402f-9a69-49a225f04cbf"
+        "696f519a-877a-4add-b37d-3cc05e729958"
       ],
       "exit_code": 0,
       "result": {
-        "archive": "~/The Brain/Project-Brain/archives/6789105d-1119-4eb2-a5cd-08c512c669f5.zip",
+        "archive": "/home/user/The-Brain/Project-Brain/archives/b8cb94ff-8b87-4784-94d4-75a6d7ecc30d.zip",
         "integrity_verified": true,
         "classification": "knowledge-only",
         "recoverable_source_archive": false
@@ -553,13 +716,13 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "verify-archive",
-        "~/The Brain/Project-Brain/archives/6789105d-1119-4eb2-a5cd-08c512c669f5.zip"
+        "/home/user/The-Brain/Project-Brain/archives/b8cb94ff-8b87-4784-94d4-75a6d7ecc30d.zip"
       ],
       "exit_code": 0,
       "result": {
-        "archive": "~/The Brain/Project-Brain/archives/6789105d-1119-4eb2-a5cd-08c512c669f5.zip",
+        "archive": "/home/user/The-Brain/Project-Brain/archives/b8cb94ff-8b87-4784-94d4-75a6d7ecc30d.zip",
         "integrity_verified": true,
         "classification": "knowledge-only",
         "recoverable_source_archive": false
@@ -571,9 +734,9 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "context",
-        "15e021e2-8c29-4b9e-bf2f-70c4d21af1ae",
+        "6678613b-ea40-459e-b7e6-42fffa9fb1d2",
         "SQLite database locking",
         "--technology",
         "sqlite"
@@ -585,7 +748,7 @@
           "constraints": [
             "Environment and version compatibility require explicit review"
           ],
-          "created_at": 1793509408.7755504,
+          "created_at": 1796356855.4321275,
           "evidence": {
             "end_line": 3,
             "path": "README.md",
@@ -594,21 +757,35 @@
           },
           "evidence_status": "historical_record",
           "freshness": "unreviewed",
-          "id": "bd915aedf4a767b1306adf7ebe0ff838d7eb8103daa1a09fcc6287d89b8f0688",
+          "id": "48faeaf48c63fbaf0f7f602327b38dddaf46ce88b78f3b49328dd7c5bfbaf3a6",
+          "knowledge_kinds": [
+            "decision",
+            "solution",
+            "limitation"
+          ],
           "limitations": [
             "Source excerpt; claims and outcomes have not been independently tested",
-            "Extraction may omit relevant surrounding context"
+            "Lexical selection is limited to 128 windows per file, 24 lines and 1800 characters per window; surrounding context may be omitted"
           ],
-          "project_id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+          "project_id": "696f519a-877a-4add-b37d-3cc05e729958",
           "relationships": [],
           "reuse_candidate": true,
           "reuse_eligibility": "private_pending_approval",
+          "source_role": "documented_claim",
           "statement": "# Decision: SQLite retry\nSolution: bounded retry handles SQLite database locking during transient contention.\nLimitation: never retry permanent corruption. Outcome is documented, not independently verified.",
           "subject": "README.md:1",
           "technologies": [],
+          "observation": {
+            "observed_at": 1796356855.485952,
+            "status": "observed",
+            "extracted_at": 1796356855.4321275,
+            "claim_review": "not established by capture"
+          },
           "score": 1.0,
-          "why": "Task terms match: database, locking, sqlite; explicit sharing approval and declared technology compatibility",
-          "precedence": "Current project requirements override this historical evidence; resolve conflicts before use."
+          "why": "explicit sharing approval",
+          "precedence": "Reviewed explicit relationships applied; verify changeable claims.",
+          "retrieval_state": "current candidate",
+          "reviewed_replacement": false
         }
       ]
     },
@@ -618,30 +795,72 @@
         "-m",
         "brain",
         "--brain",
-        "~/The Brain/Project-Brain",
+        "/home/user/The-Brain/Project-Brain",
         "list"
       ],
       "exit_code": 0,
       "result": {
         "projects": {
-          "15e021e2-8c29-4b9e-bf2f-70c4d21af1ae": {
-            "id": "15e021e2-8c29-4b9e-bf2f-70c4d21af1ae",
+          "6678613b-ea40-459e-b7e6-42fffa9fb1d2": {
+            "id": "6678613b-ea40-459e-b7e6-42fffa9fb1d2",
             "locations": [
-              "/tmp/project-brain-demo-iwbk9maf/new-project"
+              "/tmp/project-brain-demo-tps82sot/new-project"
             ],
             "name": "new-project",
-            "snapshot": "9e358466-b929-4ed1-b498-bcb9e1cc1bd0"
+            "snapshot": "837d5c72-4ccc-41dd-80e5-a6e9115b03ff",
+            "state_catalog": "e07fde37-11b8-4e42-bac3-236d0125eca3"
           },
-          "6f15f6e6-f5b0-402f-9a69-49a225f04cbf": {
-            "id": "6f15f6e6-f5b0-402f-9a69-49a225f04cbf",
+          "696f519a-877a-4add-b37d-3cc05e729958": {
+            "id": "696f519a-877a-4add-b37d-3cc05e729958",
             "locations": [
-              "/tmp/project-brain-demo-iwbk9maf/original"
+              "/tmp/project-brain-demo-tps82sot/original"
             ],
             "name": "original",
-            "snapshot": "6789105d-1119-4eb2-a5cd-08c512c669f5"
+            "snapshot": "b8cb94ff-8b87-4784-94d4-75a6d7ecc30d",
+            "state_catalog": "1bd71444-290e-48fc-b765-8e25ff66c111"
           }
         },
-        "schema_version": 1
+        "schema_version": 1,
+        "sources": {
+          "6d515a3b-34e9-413b-a25e-4fdc23ee674f": {
+            "configuration": {
+              "budgets": {
+                "max_file_bytes": 262144,
+                "max_files": 10000,
+                "max_seconds": 60,
+                "max_total_bytes": 16777216
+              },
+              "enabled": false,
+              "excluded_paths": [],
+              "historical": false,
+              "revision": 1
+            },
+            "id": "6d515a3b-34e9-413b-a25e-4fdc23ee674f",
+            "kind": "local_directory",
+            "location": "/tmp/project-brain-demo-tps82sot/original",
+            "prefix": "",
+            "project_id": "696f519a-877a-4add-b37d-3cc05e729958"
+          },
+          "b019af3b-928b-42ed-b431-5bc97f0f5c39": {
+            "configuration": {
+              "budgets": {
+                "max_file_bytes": 262144,
+                "max_files": 10000,
+                "max_seconds": 60,
+                "max_total_bytes": 16777216
+              },
+              "enabled": false,
+              "excluded_paths": [],
+              "historical": false,
+              "revision": 1
+            },
+            "id": "b019af3b-928b-42ed-b431-5bc97f0f5c39",
+            "kind": "local_directory",
+            "location": "/tmp/project-brain-demo-tps82sot/new-project",
+            "prefix": "",
+            "project_id": "6678613b-ea40-459e-b7e6-42fffa9fb1d2"
+          }
+        }
       }
     }
   ]
