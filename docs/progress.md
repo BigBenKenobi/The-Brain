@@ -96,8 +96,8 @@ longer imply observed execution. Empty-file extraction reuse is fixed. Schemas d
 the additional fields while remaining compatible with original demo snapshots.
 
 Final fixture suite: **18 tests pass**. Existing demo snapshots still validate.
-The real source `/home/KenobiBigBen/Setup Fedora` was partitioned into 14 private
-identities: Fedora setup, NetworkSurvey, and 12 historical application reference groups.
+The real source `~/Setup Fedora` was partitioned into 14 private
+identities: Fedora setup, NetworkProject, and 12 historical application reference groups.
 Initial runs covered all 2,985 inventoried files across 36 historical/active snapshots;
 10 dependency/cache subtrees were not individually inventoried. See the actual run
 manifest for exact scopes and counts. Nothing was promoted or shared.
@@ -152,7 +152,7 @@ are historical and superseded where the goal or coverage changed.
 
 ## Consolidated Fedora documents cross-check — 1 November 2026
 
-Reviewed the three user-selected documents in `/home/KenobiBigBen/New` against
+Reviewed the three user-selected documents in `~/New` against
 retained Fedora knowledge. Preserved all three privately under supplement identity
 `5f25c9ba-2279-4336-b6d1-5b126505ccfd`: 120,830 bytes, 115 excerpt records. Primary
 Fedora snapshots remain unchanged; its assessment links the supplement. Exact

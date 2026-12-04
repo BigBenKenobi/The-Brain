@@ -10,8 +10,8 @@ from brain.core import Brain,read,write,validate
 BASE=Path(__file__).resolve().parents[1]
 b=Brain(BASE/'Project-Brain'); out=b.root/'reviews/fedora-first-ingestion'
 runs=read(out/'first-runs.json'); verification=read(out/'verification.json');pre=read(out/'preflight.json')
-latest={r['project_id']:r for r in runs};fedora=next(p for p,r in latest.items() if r['name']=='Fedora setup');network=next(p for p,r in latest.items() if r['name']=='NetworkSurvey')
-commands=[['context',fedora,'Firefox Codex VPN','--limit','2'],['context',fedora,'panel pointer interaction','--limit','2'],['context',fedora,'keyboard kernel safeguard','--limit','1'],['context',network,'cross-device wireless throughput','--limit','2'],['evidence',fedora,'Support/private-internet-access/README.md','--start-line','1','--end-line','14'],['history',fedora],['validate',fedora],['retire-check',fedora]]
+latest={r['project_id']:r for r in runs};fedora=next(p for p,r in latest.items() if r['name']=='Fedora setup');network=next(p for p,r in latest.items() if r['name']=='NetworkProject')
+commands=[['context',fedora,'browser VPN routing','--limit','2'],['context',fedora,'panel pointer interaction','--limit','2'],['context',fedora,'keyboard kernel safeguard','--limit','1'],['context',network,'cross-device wireless throughput','--limit','2'],['evidence',fedora,'Support/vpn/README.md','--start-line','1','--end-line','14'],['history',fedora],['validate',fedora],['retire-check',fedora]]
 results=[]
 for args in commands:
  cmd=[sys.executable,'-m','brain','--brain',str(b.root),*args]
@@ -34,8 +34,8 @@ text=f'''# Fedora knowledgebase ingestion review
 
 Historical initial assessment; superseded by `final-review.md` and the knowledge-retirement standard.
 
-Completed 1 November 2026 (Australia/Melbourne). Source:
-`/home/KenobiBigBen/Setup Fedora`. Independent destination: `{b.root}`.
+Completed 1 November 2026. Source:
+`~/Setup Fedora`. Independent destination: `{b.root}`.
 The source was not executed, moved, overwritten, deleted or retired.
 
 ## Result and scope
@@ -54,7 +54,7 @@ not the actual live application repositories. Older Archive and October 24 copie
 were saved before the October 25 references. Earlier snapshots remain retained;
 active context queries only search each project's latest snapshot. This avoids
 silently combining historical copies with live projects or treating partial copies
-as complete repositories. NetworkSurvey is separate from the Fedora host setup.
+as complete repositories. NetworkProject is separate from the Fedora host setup.
 
 ## Coverage and omissions
 
@@ -91,9 +91,9 @@ These are interpretations of documented excerpts, not fresh verification of the
 machine or source-described outcomes. `query-examples.json` contains actual CLI
 outputs, record IDs, evidence hashes and line spans.
 
-- **VPN decision:** Firefox-only VPN with Codex/ChatGPT bypass and the Automatic
+- **VPN decision:** per-application VPN routing with the Automatic
   kill switch retained. Executable-path changes may require updating rules.
-  Evidence: Fedora `Support/private-internet-access/README.md:1–14`, SHA-256
+  Evidence: Fedora `Support/vpn/README.md:1–14`, SHA-256
   `629368ceed86ec41180edf867f013966c707f85c25f26feaddb6b82f19d566d6`.
 - **Panel solution:** the handoff records replacing a blocking modifier query,
   restricting preload to SFWBar, and correcting the Wi-Fi password reply type.
@@ -108,7 +108,7 @@ outputs, record IDs, evidence hashes and line spans.
   This is historical reported verification, not a claim about today's boot state.
 - **Unresolved survey validation:** same-machine tests do not measure Ethernet
   cable/Wi-Fi throughput; cross-device Chromebook tests remain required.
-  Evidence: NetworkSurvey `VALIDATION.md:36–46`, SHA-256
+  Evidence: NetworkProject `VALIDATION.md:36–46`, SHA-256
   `04d47b19db814615a050fa2c64b4098634547520c17b234dca2285ef2945c6be`.
 
 Candidate reusable lessons for later human review include limiting injected native
@@ -170,12 +170,12 @@ not observed execution. No record was upgraded to independently verified success
 Run from the implementation workspace:
 
 ```bash
-cd '/home/KenobiBigBen/The Brain'
-export PROJECT_BRAIN_HOME='/home/KenobiBigBen/The Brain/Project-Brain'
-python3 -m brain context {fedora} 'Firefox Codex VPN' --limit 2
+cd '~/The Brain'
+export PROJECT_BRAIN_HOME='~/The Brain/Project-Brain'
+python3 -m brain context {fedora} 'browser VPN routing' --limit 2
 python3 -m brain context {fedora} 'panel pointer interaction' --limit 2
 python3 -m brain context {network} 'cross-device wireless throughput' --limit 2
-python3 -m brain evidence {fedora} 'Support/private-internet-access/README.md' --start-line 1 --end-line 14
+python3 -m brain evidence {fedora} 'Support/vpn/README.md' --start-line 1 --end-line 14
 python3 -m brain validate {fedora}
 python3 -m brain history {fedora}
 python3 -m brain retire-check {fedora}

@@ -1,5 +1,5 @@
 {
-  "project": "Tinker",
+  "project": "Companion",
   "tracked_document_count": 3,
   "revisions": [
     {
@@ -162,7 +162,7 @@
   ],
   "automation_enabled": false,
   "sharing_approved": false,
-  "live_tinker_modified": false,
+  "live_companion_modified": false,
   "sha256": {
     "brain/core.py": "78042f30408b92eadf26d7cae3fad3d7e1ebc7b24fbfa9fe6a24d1c4481006a7",
     "brain/briefing.py": "113b74fa43378ddd70746460198b48fb16a560ece8daaf68280c0d8633dd672f",

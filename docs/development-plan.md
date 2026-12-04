@@ -155,7 +155,7 @@ Sources: [briefing implementation](https://github.com/BigBenKenobi/The-Brain/blo
 
 # Pilot and acceptance measurements
 
-Use The-Brain itself as the proposed first pilot because its source and decisions are already accessible and its scope is manageable. Add only specifically selected notes or conversation exports. A later trial can use a more complex project such as Tinker.
+Use The-Brain itself as the proposed first pilot because its source and decisions are already accessible and its scope is manageable. Add only specifically selected notes or conversation exports. A later trial can use a more complex project such as Companion.
 
 Build a short reference history covering:
 
@@ -264,7 +264,7 @@ Sharing approval is independent of source configuration and re-observation. A mi
 
 # Integration and scope control
 
-Keep Brain useful through its local CLI and callable interface. Add one consumer only when there is a concrete workflow: for example, a Tinker action that requests a bounded project briefing and opens its evidence.
+Keep Brain useful through its local CLI and callable interface. Add one consumer only when there is a concrete workflow: for example, a Companion action that requests a bounded project briefing and opens its evidence.
 
 A narrow integration should request a specific project, return structured bounded context, expose capture health and preserve source and evidence identifiers. It should not bypass cross-project sharing rules or silently ingest additional sources.
 

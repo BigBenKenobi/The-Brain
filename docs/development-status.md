@@ -72,7 +72,7 @@ durable compatible code/store backup and exercise failure recovery.
 | B06/M2 | Reproducible real-history checkpoints, external keys, same-corpus replay, held-out synthetic case, execution receipt and cost measurements implemented. Owner resumption baseline and semantic gaps remain. |
 | M3 | Worker, storage/work limits, retry, pause/resume and service units implemented. Fixture failure cases and a real transient timer run pass; real-source activation was explicitly approved and its first scheduled capture verified. |
 | M4 | Deterministic stable items, evidence relationships and correction undo implemented. Portable model input/proposal validation implemented; actual local runtime adapter and host evaluation remain pending. |
-| M5 | Measured storage and copy-only lossless evidence compaction implemented; production activation and second-project owner acceptance remain pending; explicit purpose-preserving support consolidation is tested locally. Tinker consumer and real-history technical pilot are tested locally. |
+| M5 | Measured storage and copy-only lossless evidence compaction implemented; production activation and second-project owner acceptance remain pending; explicit purpose-preserving support consolidation is tested locally. Companion consumer and real-history technical pilot are tested locally. |
 | Deployment | Local store upgraded with verified backup; curated-note service installed and verified. No model selected; focused delivery PRs #2 and #3 are published as drafts. |
 
 Stable state and correction undo are implemented locally. Remaining M4 work is
@@ -281,9 +281,9 @@ These are local observations, not universal performance guarantees. Reproduction
 and exact samples are in scripts/benchmark_retrieval_scope.py and
 evaluations/retrieval-performance.json. The pinned timer runtime is unchanged.
 
-Read-only discovery found the existing local Tinker application and its native
-Project workspace. Consumer integration preference is being clarified; no Tinker
-code or user data has been changed, and no Tinker source has been ingested.
+Read-only discovery found the existing local Companion application and its native
+Project workspace. Consumer integration preference is being clarified; no Companion
+code or user data has been changed, and no Companion source has been ingested.
 
 ## Maintained-state pilot and Python compatibility
 
@@ -301,18 +301,18 @@ See evaluations/maintained-state-results.json and scripts/evaluate_maintained_st
 All 103 Brain tests passed on both Python 3.14.10 and the newly discovered local
 Python 3.11.18. Hosted CI remains unrun; read-only GitHub inspection confirmed PR #1
 is still open at dba69ef01233278fe847541966a65419fd18807f with no check runs.
-The user chose Tinker's Project workspace as the first consumer. Implementation and
+The user chose Companion's Project workspace as the first consumer. Implementation and
 Qt verification are now in progress, separate from automatic source capture and
 model-context submission.
 
-## Tinker Project memory consumer
+## Companion Project memory consumer
 
-The user selected Tinker's existing Project workspace. Added its Project memory tab
+The user selected Companion's existing Project workspace. Added its Project memory tab
 with explicit trusted executable/store/project selection, bounded asynchronous reads,
 plain-text briefings, capture health and pinned retained-evidence citations. Opening
 the view performs no read. It does not ingest, share, enable capture, invoke a model
 or attach memory to chat. Clear, Revoke, owner changes and shutdown cancel requests
-and discard memory/path selections. Existing Tinker changes were preserved.
+and discard memory/path selections. Existing Companion changes were preserved.
 
 All 50 focused Project tests passed on Python 3.11.18 / PySide6 6.11.3, including
 seven new memory tests. The first sandboxed run passed 42 but eight existing model
@@ -322,11 +322,11 @@ a briefing and exact retained evidence, preserved every store byte and left mode
 context empty. Owner revocation cleared the memory view. Visual offscreen review
 confirmed the tab and prompted readable UTC dates and citation deduplication.
 
-Evidence: evaluations/tinker-memory-results.json and scripts/check_tinker_memory.py.
-Consumer implementation is in the existing Tinker checkout: ui/project_memory.py,
+Evidence: evaluations/companion-memory-results.json and scripts/check_companion_memory.py.
+Consumer implementation is in the existing Companion checkout: ui/project_memory.py,
 ui/project.py, tests/test_project_memory.py and docs/PROJECT_MEMORY.md. Native desktop
 and installed-wheel acceptance remain pending. This is not a second real-project
-capture trial; Tinker's source/data were not imported. Hosting-device work remains
+capture trial; Companion's source/data were not imported. Hosting-device work remains
 deferred, and the full development goal remains active.
 
 ## Focused B01/B02 delivery
@@ -349,7 +349,7 @@ B01/B02 slice, not for the full 103-test local development state.
 
 ## Second real-project technical pilot
 
-Captured three explicitly selected tracked Tinker documents at three exact Git
+Captured three explicitly selected tracked Companion documents at three exact Git
 revisions in an independent pilot store. No application database, chats, model files
 or working-tree edits were imported. This exposed a generalization gap: substantive
 release-gate table rows were retained/searchable but absent from briefing/state.
@@ -375,24 +375,24 @@ All 109 tests pass on Python 3.11.18 and 3.14.10. Replaying the original immutab
 first-project corpus retains 5/5 current-context hits and 3/3 held-out hits, with
 all excerpts traceable; the expanded-vision 0/2 short-excerpt limitation remains.
 
-## Installed Brain–Tinker integration verification
+## Installed Brain–Companion integration verification
 
 Built both wheels from separate byte-copied source trees; original build directories
 and application environments were not modified. Installed wheels into the isolated
 Python 3.11.18 / PySide6 6.11.3 environment, then ran from `/tmp` with Python `-I`.
-Both Brain and Tinker's memory module resolved under site-packages. The installed
+Both Brain and Companion's memory module resolved under site-packages. The installed
 Brain entry point successfully supplied metadata, a briefing and retained evidence;
 store bytes/model context stayed unchanged and Revoke cleared the view.
 
-All 109 Brain tests and seven focused Tinker memory tests passed against installed
+All 109 Brain tests and seven focused Companion memory tests passed against installed
 packages outside their checkouts. `pip check` reported no broken requirements.
 Wheel SHA-256 values, source manifests, logs and an offscreen screenshot are retained
 under evaluations/runs/2026-11-10/installed-memory/; compact results are in
-evaluations/installed-memory-results.json. `scripts/check_tinker_memory.py --installed`
+evaluations/installed-memory-results.json. `scripts/check_companion_memory.py --installed`
 now supports reproducing the actual entry-point check without source-path injection.
 
 This closes the focused installed-package consumer check on Python 3.11. It does
-not establish native KDE acceptance, the whole Tinker release matrix, owner resumption
+not establish native KDE acceptance, the whole Companion release matrix, owner resumption
 benefit or model quality. No release was published and live services are unchanged.
 
 ## Purpose-preserving duplicate consolidation
@@ -447,7 +447,7 @@ is not included in source-settings PR #3. Live services are unchanged.
 
 ## Current installed consumer: grouping conflicts
 
-Tinker's Project workspace now shows combined support, retained original identities
+Companion's Project workspace now shows combined support, retained original identities
 and the explicit consolidation-conflict warning emitted by Brain. Its regression
 test verifies both supporting citations survive. The real-CLI trial builds a grouped
 item, adds later canonical precedence, opens the absorbed item's evidence and checks
@@ -455,7 +455,7 @@ that neither store bytes nor model context change. Revocation clears the view.
 
 Both current wheels were built from isolated source copies and installed into the
 existing disposable environment. From outside the checkouts with Python `-I`,
-119 Brain tests and eight Tinker memory tests pass on Python 3.11.18 / Qt 6.11.3.
+119 Brain tests and eight Companion memory tests pass on Python 3.11.18 / Qt 6.11.3.
 The configuration section and conflict warning were visually checked offscreen.
 Source manifests, wheel hashes, logs and screenshot are retained under
 evaluations/runs/2026-11-10/installed-memory-current/. Results:
@@ -484,15 +484,15 @@ Explicitly headed prose now offers exact paragraph candidates for the bounded
 briefing. Opening emphasis can prioritize a source's guiding statement; it never
 changes evidence strength. Each preview keeps the canonical record ID, whole source
 span and exact character offsets. Code, configuration, fences and unheaded records
-retain their preceding behavior. Tinker labels partial records and opens the full
+retain their preceding behavior. Companion labels partial records and opens the full
 cited evidence. This is a read-only projection, not re-extraction or migration.
 
 The final immutable first-corpus replay improves expanded vision0/2→2/2 while
 preserving current5/5, unchanged5/5 and heldout3/3. The second real-project trial
 remains2/3,2/3,3/5. All excerpts trace to retained text.122 tests pass on Python3.11
-and3.14; eight focused Tinker tests pass. Results and precise limits are recorded
+and3.14; eight focused Companion tests pass. Results and precise limits are recorded
 in evaluations/briefing-preview-results.json. Prior intermediate replays are retained
-as experiments; only replay-preview-final and tinker-preview-final describe the
+as experiments; only replay-preview-final and companion-preview-final describe the
 final implementation. These local changes are not deployed or published.
 
 ## Automatic-refresh delivery prepared
@@ -515,14 +515,14 @@ evaluations/refresh-delivery-results.json.
 
 ## Explicit qualification caveats
 
-The latest Tinker pilot retained a retired qualification that explicitly had not
+The latest Companion pilot retained a retired qualification that explicitly had not
 passed, but no excerpt was selected. Briefings now expose explicit verification
 limits in a separate source-caveat section. A matching paragraph can be previewed
 with exact record offsets even under an otherwise unclassified heading. The rule
 does not infer a blocker, pass, accepted work stage or verification strength.
 “Not only passed” and “not just passed” are excluded from negation matching.
 
-124 tests pass on Python3.11.18 and3.14.10. The latest Tinker checkpoint improves
+124 tests pass on Python3.11.18 and3.14.10. The latest Companion checkpoint improves
 3/5→4/5, with earlier checkpoints unchanged2/3 and2/3; first-project scores remain
 current5/5, unchanged5/5, vision2/2 and heldout3/3. All reference phrases remain
 in bounded model inputs. The displayed retired-gate paragraph retains the explicit
@@ -532,15 +532,15 @@ evaluations/qualification-results.json. Other semantic and owner/model gates rem
 
 ## Expanded consumer view
 
-Tinker's Project workspace now offers Brief (three excerpts per section) and
+Companion's Project workspace now offers Brief (three excerpts per section) and
 Expanded (eight). Changing detail clears prior results without starting a read;
 Load briefing remains explicit and Revoke restores Brief. Response/time limits
-and citation bindings are unchanged. The exact final Tinker pilot snapshot shows
+and citation bindings are unchanged. The exact final Companion pilot snapshot shows
 4/5 reference statements in Brief and5/5 in Expanded, including connectivity scope.
 Every displayed excerpt traces to retained evidence. This does not make the default
 view complete or establish semantic acceptance.
 
-New isolated wheels pass124 Brain tests and nine Tinker consumer tests outside
+New isolated wheels pass124 Brain tests and nine Companion consumer tests outside
 their source trees with Python3.11.18 `-I` / Qt6.11.3. The real CLI/UI trial reveals
 omitted context on expansion, preserves conflict/configuration displays, opens an
 absorbed item's evidence, preserves store bytes/model context and clears on revoke.
@@ -612,12 +612,12 @@ Results: evaluations/model-boundary-delivery-results.json. This branch remains l
 while storage-parent publication approval is pending. It does not complete M4's
 actual local-runtime adapter or host evaluation requirement.
 
-## Tinker consumer delivery prepared independently
+## Companion consumer delivery prepared independently
 
-Tinker commit6e3987dcddfcb3280707c47afec72691be0d0071 on
+Companion commit6e3987dcddfcb3280707c47afec72691be0d0071 on
 `codex/project-memory` is isolated over424d1b52b69147a3ff29d32b3c2721e3b1d70109.
 Only five integration files are included; unrelated development edits remain in
-the original Tinker checkout. The change adds a read-only Project memory tab with
+the original Companion checkout. The change adds a read-only Project memory tab with
 bounded explicit reads, Brief/Expanded detail, exact evidence binding, conflict
 and truncation warnings, and owner revoke/cancellation.
 
@@ -626,9 +626,9 @@ access; sandbox restrictions caused eight readiness timeouts in the first run.
 The isolated installed wheel passes nine memory tests and the actual Brain CLI
 workflow from outside both checkouts. Runtime module bytes match the commit and
 the screenshot was checked offscreen. Verified bundle, patch, wheels and logs:
-evaluations/runs/2026-11-10/tinker-delivery/. Receipt:
-evaluations/tinker-delivery-results.json. Publication awaits approval for the
-Tinker repository; no merge, deployment or native acceptance is claimed.
+evaluations/runs/2026-11-10/companion-delivery/. Receipt:
+evaluations/companion-delivery-results.json. Publication awaits approval for the
+Companion repository; no merge, deployment or native acceptance is claimed.
 
 ## Current-store preactivation rehearsal
 
@@ -648,25 +648,25 @@ production cutover; service paths and source permissions remain unchanged.
 
 ## Explicit open acceptance gates
 
-The local briefing follow-up recognizes explicit pending acceptance and separate qualification gates. It surfaces a later caveat sentence with exact canonical offsets when the paragraph prefix would conceal it, and preserves ordinary product context alongside caveats. The first attempted selection displaced the model introduction; the final selection retains both. The Tinker reference checks now read 3/3, 3/3, 4/5 in Brief and 5/5 for the latest Expanded view. All first-project checks remain unchanged and traceable. Both Python versions pass 131 tests. See `evaluations/open-gates-results.json`. This is local source work beyond delivery c5b4c26; existing bundles, pinned runtimes and the preactivation copy remain unchanged. No semantic, human, or native acceptance is claimed.
+The local briefing follow-up recognizes explicit pending acceptance and separate qualification gates. It surfaces a later caveat sentence with exact canonical offsets when the paragraph prefix would conceal it, and preserves ordinary product context alongside caveats. The first attempted selection displaced the model introduction; the final selection retains both. The Companion reference checks now read 3/3, 3/3, 4/5 in Brief and 5/5 for the latest Expanded view. All first-project checks remain unchanged and traceable. Both Python versions pass 131 tests. See `evaluations/open-gates-results.json`. This is local source work beyond delivery c5b4c26; existing bundles, pinned runtimes and the preactivation copy remain unchanged. No semantic, human, or native acceptance is claimed.
 
-The follow-up is isolated as `codex/explicit-acceptance-caveats` at `9ab32d0ed69cd7e29a236725f7f9cfd25d4109dd`, based on c5b4c26. Both interpreter suites pass131 tests. Its installed wheel reproduces first-project1/1,2/2,5/5,5/5,3/3 and Tinker Brief3/3,3/3,4/5, Expanded3/3,3/3,5/5 via the actual CLI. Every excerpt offset and evidence identity matched; original corpora and copied store bytes stayed unchanged during reads. The verified bundle, wheel, patch and executable validation script are retained under `evaluations/runs/2026-11-10/open-gates-delivery/`. Publication is not performed.
+The follow-up is isolated as `codex/explicit-acceptance-caveats` at `9ab32d0ed69cd7e29a236725f7f9cfd25d4109dd`, based on c5b4c26. Both interpreter suites pass131 tests. Its installed wheel reproduces first-project1/1,2/2,5/5,5/5,3/3 and Companion Brief3/3,3/3,4/5, Expanded3/3,3/3,5/5 via the actual CLI. Every excerpt offset and evidence identity matched; original corpora and copied store bytes stayed unchanged during reads. The verified bundle, wheel, patch and executable validation script are retained under `evaluations/runs/2026-11-10/open-gates-delivery/`. Publication is not performed.
 
-## Tinker publication and hosted validation
+## Companion publication and hosted validation
 
-User-approved commit6e3987d is published in Tinker draft PR70, open and unmerged. Updated main eb8ec7f merges cleanly with the branch. Hosted run42802654326 passed Python3.11/3.14 with1839 checkout and1839 archive tests each, plus installed-package checks. Python3.12 failed twice at unchanged Note-chat token-budget test: it waits for runtime/auto-search idle but sees DocumentAdmission.pending still true at the next assertion. Both runs passed1838 tests, including all9 memory tests. The targeted test passes locally on3.11. This suggests a completion-observation problem but does not prove its cause; no test was weakened and no repeated retries will hide the failure. PR description includes the failed gate. Exact failure logs and delivery receipt retained.
+User-approved commit6e3987d is published in Companion draft PR70, open and unmerged. Updated main eb8ec7f merges cleanly with the branch. Hosted run42802654326 passed Python3.11/3.14 with1839 checkout and1839 archive tests each, plus installed-package checks. Python3.12 failed twice at unchanged Note-chat token-budget test: it waits for runtime/auto-search idle but sees DocumentAdmission.pending still true at the next assertion. Both runs passed1838 tests, including all9 memory tests. The targeted test passes locally on3.11. This suggests a completion-observation problem but does not prove its cause; no test was weakened and no repeated retries will hide the failure. PR description includes the failed gate. Exact failure logs and delivery receipt retained.
 
-Tinker CI follow-up0f0b9bd is published to PR70. Delayed terminal delivery reproduces the old Note wait failure; waiting for DocumentAdmission cleanup as well as runtime/planner idle fixes it without dropping assertions or changing the timeout. All89 Note/Project tests pass locally. Runtime application files and the original Tinker working tree are unchanged. Hosted checks for the new head remain pending.
+Companion CI follow-up0f0b9bd is published to PR70. Delayed terminal delivery reproduces the old Note wait failure; waiting for DocumentAdmission cleanup as well as runtime/planner idle fixes it without dropping assertions or changing the timeout. All89 Note/Project tests pass locally. Runtime application files and the original Companion working tree are unchanged. Hosted checks for the new head remain pending.
 
-Tinker head0f0b9bd hosted run42805111608 completed successfully on Python3.11/3.12/3.14. Each passed1842 checkout and1842 archive tests plus fresh-wheel checks. Python3.12 additionally passed the configured Affinity/LaMa installation gate. This supersedes the pending CI status above, retaining the previous failure evidence. Draft PR70 description and delivery receipts are updated; no merge, deployment, native acceptance, or Brain model-host evaluation is implied.
+Companion head0f0b9bd hosted run42805111608 completed successfully on Python3.11/3.12/3.14. Each passed1842 checkout and1842 archive tests plus fresh-wheel checks. Python3.12 additionally passed the configured Affinity/LaMa installation gate. This supersedes the pending CI status above, retaining the previous failure evidence. Draft PR70 description and delivery receipts are updated; no merge, deployment, native acceptance, or Brain model-host evaluation is implied.
 
 Subsequent merge check found main eb8ec7f independently strengthened the Note wait. Published merge-resolution head a11d51f retains its exact rejection-message assertion and retry setup, adding delayed terminal coverage and admission cleanup. All89 focused tests pass in21.14s and merge-tree is clean. Prior three-version hosted success belongs to0f0b9bd; new-head hosted validation is pending. PR70 remains draft and no main merge or deployment occurred.
 
 Reconciled-head CI was queued behind a duplicate push run whose Python3.12 job remained live with no active step after automatic cancellation. Force-cancelling only superseded run42806830738 unblocked the existing PR run42806837566. All three jobs started normally at the same a11d51f head. No new workflow or source revision was created; final results remain pending.
 
-Installed combined-package validation: reconciled Tinker a11d51f with Brain9ab32d0 passes9 focused installed tests and the actual CLI/offscreen trial. Expanded context, support citations, conflict warning, revoke reset and unchanged store/model context are verified. Screenshot inspected; both wheels and verified complete bundle saved under evaluations/runs/2026-11-10/tinker-reconciled/. Native acceptance remains open.
+Installed combined-package validation: reconciled Companion a11d51f with Brain9ab32d0 passes9 focused installed tests and the actual CLI/offscreen trial. Expanded context, support citations, conflict warning, revoke reset and unchanged store/model context are verified. Screenshot inspected; both wheels and verified complete bundle saved under evaluations/runs/2026-11-10/companion-reconciled/. Native acceptance remains open.
 
-Final reconciled-head result: Tinker a11d51f PR run42806837566 passed Python3.11/3.12/3.14, with1863 checkout and1863 archive tests each plus fresh-wheel checks; Python3.12 also passed Affinity/LaMa installation. PR70 is verified draft/open/unmerged and mergeable against eb8ec7f. Receipt evaluations/tinker-reconciled-results.json supersedes pending status for this head. Native acceptance, owner resumption, Brain model-host evaluation and release gates remain open.
+Final reconciled-head result: Companion a11d51f PR run42806837566 passed Python3.11/3.12/3.14, with1863 checkout and1863 archive tests each plus fresh-wheel checks; Python3.12 also passed Affinity/LaMa installation. PR70 is verified draft/open/unmerged and mergeable against eb8ec7f. Receipt evaluations/companion-reconciled-results.json supersedes pending status for this head. Native acceptance, owner resumption, Brain model-host evaluation and release gates remain open.
 
 ## Explicit command verification receipts
 
@@ -674,16 +674,16 @@ Added scripts/run_verification.py as an explicit caller-operated POSIX check run
 
 ## Scoped observer verification review
 
-Added state-verify and state-receipt, preserving exact private receipt/output bytes in journal3 events. Explicit local observation/scope attestation is required, with complete successful output hashes, unchanged tracked Git revision and a recorded same-project working directory. Item-wide evidence strength/stage/currency remain unchanged. Corrections, grouping or conflicts require historical review; undo retains audit evidence. Compaction validates even undone receipts. Nine new state/CLI/process integration tests bring both interpreter suites to146; actual prior reader9ab32d0 rejects journal3 and archive fixture checks pass. This is local-only, with no live store mutation. Tinker rendering of scoped fields remains pending, as do release, semantic and owner acceptance.
+Added state-verify and state-receipt, preserving exact private receipt/output bytes in journal3 events. Explicit local observation/scope attestation is required, with complete successful output hashes, unchanged tracked Git revision and a recorded same-project working directory. Item-wide evidence strength/stage/currency remain unchanged. Corrections, grouping or conflicts require historical review; undo retains audit evidence. Compaction validates even undone receipts. Nine new state/CLI/process integration tests bring both interpreter suites to146; actual prior reader9ab32d0 rejects journal3 and archive fixture checks pass. This is local-only, with no live store mutation. Companion rendering of scoped fields remains pending, as do release, semantic and owner acceptance.
 
 ## Scoped verification consumer delivery
 
-Prepared isolated Brain9bdeade (journal3 receipt review,146 tests on both Python versions) and Tinker84d6cc5 (scoped display and fixed state-receipt reads). Tinker91 Note/Project tests and11 isolated installed-memory tests pass. The actual installed pair loads historical/conflicting scoped reviews, validates receipt identity and output hashes, opens retained outputs as plain text, preserves store/model-context bytes and clears on revoke. Screenshot inspected. Verified bundles/wheels/patches are retained under evaluations/runs/2026-11-10/scoped-memory-delivery/. No remote branch, live store, original Tinker checkout or production runtime changed. Existing published PR70 remains at a11d51f.
+Prepared isolated Brain9bdeade (journal3 receipt review,146 tests on both Python versions) and Companion84d6cc5 (scoped display and fixed state-receipt reads). Companion91 Note/Project tests and11 isolated installed-memory tests pass. The actual installed pair loads historical/conflicting scoped reviews, validates receipt identity and output hashes, opens retained outputs as plain text, preserves store/model-context bytes and clears on revoke. Screenshot inspected. Verified bundles/wheels/patches are retained under evaluations/runs/2026-11-10/scoped-memory-delivery/. No remote branch, live store, original Companion checkout or production runtime changed. Existing published PR70 remains at a11d51f.
 
 Copy-only rehearsal for exact Brain9bdeade preserves193 snapshots and50 other artifacts, reducing171678566 bytes to102690871 before receipt/runtime additions. Pinned copy runtime ab1479f4ac517fc09ef8 reads49 projects/762 candidates without discovery truncation or store-byte changes. Actual old live runtime rejects the writer4 copy. Live writer3/runtime227e5c7fbcf35d6bb8f6 remain unchanged; copied policy is paused. No live journals existed, so journal3 review/undo behavior remains separately fixture-tested. Receipt: evaluations/scoped-preactivation-results.json.
 
-User explicitly approved remaining publication. Exact prepared heads now published as stacked Brain PR6(storage2a1aaac)→PR7(model boundary c5b4c26)→PR8(caveats9ab32d0)→PR9(scoped verification9bdeade), with PR6 based on PR5. Tinker scoped consumer84d6cc5 is draft PR71 based on PR70. All remain drafts/unmerged. Hosted checks newly started; local test receipts remain separate. No deployment or live store/runtime change.
+User explicitly approved remaining publication. Exact prepared heads now published as stacked Brain PR6(storage2a1aaac)→PR7(model boundary c5b4c26)→PR8(caveats9ab32d0)→PR9(scoped verification9bdeade), with PR6 based on PR5. Companion scoped consumer84d6cc5 is draft PR71 based on PR70. All remain drafts/unmerged. Hosted checks newly started; local test receipts remain separate. No deployment or live store/runtime change.
 
-Final publication checks passed: Brain PR6–9 passed both hosted Python versions with120,128,131,146 tests respectively. Tinker71 run42812059392 passed Python3.11/3.12/3.14 with1865 checkout and1865 source-archive tests on each, plus installed checks; Python3.12 also passed installed LaMa repair/network isolation. See evaluations/remaining-publication-results.json and evaluations/tinker-scoped-hosted-results.json. These results supersede the pending hosted status above without establishing native desktop or real model acceptance.
+Final publication checks passed: Brain PR6–9 passed both hosted Python versions with120,128,131,146 tests respectively. Companion71 run42812059392 passed Python3.11/3.12/3.14 with1865 checkout and1865 source-archive tests on each, plus installed checks; Python3.12 also passed installed LaMa repair/network isolation. See evaluations/remaining-publication-results.json and evaluations/companion-scoped-hosted-results.json. These results supersede the pending hosted status above without establishing native desktop or real model acceptance.
 
 Remaining-work review confirms that the model boundary exports and validates proposals but executes no inference. No Ollama or llama.cpp executable is available on this workspace's PATH; the actual hosting runtime/model remains unspecified and hosting access remains deferred. Implementing an arbitrary runtime now would not verify compatibility with that device or satisfy the required comparative evaluation. Owner resumption measurements and native hardware acceptance also remain outstanding. Existing drafts require review/release and any live format activation requires a fresh compatible cutover. No completion is claimed.

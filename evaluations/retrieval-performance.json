@@ -1,8 +1,8 @@
 {
-  "store": "/home/KenobiBigBen/Documents/The Brain/backups/compaction-v4-20261110/store",
+  "store": "~/Documents/The Brain/backups/compaction-v4-20261110/store",
   "project_id": "42da5379-f9b0-4619-bf23-92005cbc72c9",
-  "baseline_code": "/home/KenobiBigBen/Documents/The Brain/backups/compaction-v4-20261110/code-95-tests",
-  "candidate_code": "/home/KenobiBigBen/Documents/The Brain",
+  "baseline_code": "~/Documents/The Brain/backups/compaction-v4-20261110/code-95-tests",
+  "candidate_code": "~/Documents/The Brain",
   "all_outputs_identical": true,
   "cases": {
     "no_foreign_technology": [

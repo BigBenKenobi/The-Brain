@@ -55,7 +55,7 @@ reviewed items priority. It does not resolve or delete omitted items. Same-corpu
 paired selection and a ten-capture simulated absence trial are recorded in
 `evaluations/maintained-state-results.json`.
 
-The Tinker Project memory consumer has also been exercised from installed wheels,
+The Companion Project memory consumer has also been exercised from installed wheels,
 using only the installed Brain entry point and site-packages imports. See
 `evaluations/installed-memory-results.json`. Its display is read-only; a view does
 not accept candidates, create corrections, or change sharing permissions.

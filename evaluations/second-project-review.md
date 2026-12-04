@@ -1,8 +1,8 @@
-# Second-project technical pilot: Tinker
+# Second-project technical pilot: Companion
 
 This trial captures only `README.md`, `docs/PROJECT_ASSISTANT.md` and, where present,
-`docs/RELEASE_READINESS.md` at three explicit tracked Tinker revisions. The Git blob
-hash manifest and external answer keys are retained with the evaluation. Tinker's
+`docs/RELEASE_READINESS.md` at three explicit tracked Companion revisions. The Git blob
+hash manifest and external answer keys are retained with the evaluation. Companion's
 checkout, databases, conversations, model files and runtime are untouched. The pilot
 store is independent of the live Brain store, with no enabled automation or sharing.
 
@@ -37,8 +37,8 @@ files remain immutable; new interpretations require their own reviewed mapping a
 sharing approval. The live timer remains pinned to its earlier runtime, so no live
 re-extraction or approval migration was performed.
 
-Reproduce with `python3 scripts/evaluate_second_project.py --tinker-repo PATH
+Reproduce with `python3 scripts/evaluate_second_project.py --companion-repo PATH
 --output NEW_DIRECTORY`. Raw artifacts are under
-`evaluations/runs/2026-11-10/tinker-history-final/`; compact results are in
+`evaluations/runs/2026-11-10/companion-history-final/`; compact results are in
 `evaluations/second-project-results.json`. Owner review and semantic evaluation
 remain outstanding.

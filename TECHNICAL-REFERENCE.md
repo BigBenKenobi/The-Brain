@@ -186,7 +186,7 @@ the demo's persistent knowledge and can be inspected after the demo completes.
 The Fedora ingestion review is private at
 `Project-Brain/reviews/fedora-first-ingestion/review.md`. Its preflight, run manifest,
 repeat verification and query examples are stored beside it. No source files were
-executed. The source folder is `/home/KenobiBigBen/Setup Fedora`.
+executed. The source folder is `~/Setup Fedora`.
 
 `ingest` accepts per-run `--max-files`, `--max-file-bytes`, `--max-total-bytes`,
 `--max-seconds`, repeatable relative `--exclude-path`, and `--historical`.
@@ -218,7 +218,7 @@ Use the main ID for both original and supplemental knowledge:
 
 ```bash
 python3 -m brain context bfab8d3f-aaff-48a7-b24e-7895473640b2 'N02 IndexError'
-python3 -m brain context bfab8d3f-aaff-48a7-b24e-7895473640b2 'Firefox Codex VPN'
+python3 -m brain context bfab8d3f-aaff-48a7-b24e-7895473640b2 'browser VPN routing'
 ```
 
 `consolidate MAIN_ID SUPPLEMENT_ID` imports a pinned retained snapshot into a new

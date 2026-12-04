@@ -1,7 +1,7 @@
 {
   "format": "evidence-blobs-1",
-  "source": "/home/KenobiBigBen/Documents/The Brain/Project-Brain",
-  "destination": "/home/KenobiBigBen/Documents/The Brain/backups/compaction-v4-20261110/store",
+  "source": "~/Documents/The Brain/Project-Brain",
+  "destination": "~/Documents/The Brain/backups/compaction-v4-20261110/store",
   "snapshots_compared_equal": 181,
   "other_artifacts_byte_preserved": 50,
   "original_bytes": 169517179,

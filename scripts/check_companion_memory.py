@@ -1,6 +1,6 @@
-"""Exercise Tinker's Project memory tab against the real Brain CLI offscreen.
+"""Exercise Companion's Project memory tab against the real Brain CLI offscreen.
 
-Uses only a disposable source/store. Select checkout mode with a Tinker root, or
+Uses only a disposable source/store. Select checkout mode with a Companion root, or
 installed mode to require both packages and the Brain command inside sys.prefix.
 """
 import json,os,sys,tempfile,time,subprocess
@@ -8,7 +8,7 @@ from pathlib import Path
 import argparse
 parser=argparse.ArgumentParser()
 mode=parser.add_mutually_exclusive_group(required=True)
-mode.add_argument('--tinker-root',type=Path)
+mode.add_argument('--companion-root',type=Path)
 mode.add_argument('--installed',action='store_true')
 parser.add_argument('--screenshot',type=Path,required=True)
 parser.add_argument('--verification',action='store_true',help='Exercise explicit observer receipt display and readback')
@@ -16,7 +16,7 @@ args=parser.parse_args()
 brain_root=Path(__file__).resolve().parents[1]
 if not args.installed:
  sys.path.insert(0,str(brain_root))
- sys.path.insert(0,str(args.tinker_root.resolve()))
+ sys.path.insert(0,str(args.companion_root.resolve()))
 from brain.core import Brain,initialize,digest
 from brain.state import ProjectState
 from PySide6.QtWidgets import QApplication
@@ -25,7 +25,7 @@ from services.coding.project import ProjectController
 from ui.project import ProjectPanel
 import brain.core,ui.project_memory,PySide6
 imports={name:str(Path(module.__file__).resolve()) for name,module in
-         [('brain',brain.core),('tinker_memory',ui.project_memory)]}
+         [('brain',brain.core),('companion_memory',ui.project_memory)]}
 if args.installed:
  for path in imports.values():
   if not Path(path).is_relative_to(Path(sys.prefix).resolve()):

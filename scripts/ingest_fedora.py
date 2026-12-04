@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from brain.core import Brain, EXCLUDED, SECRET, TEXT, read, validate, write
 
 BASE = Path(__file__).resolve().parents[1]
-SOURCE = Path('/home/KenobiBigBen/Setup Fedora')
+SOURCE = Path(os.environ.get('BRAIN_FEDORA_SOURCE', '~/Setup Fedora')).expanduser()
 ROOT = BASE / 'Project-Brain'
 REVIEW = ROOT / 'reviews' / 'fedora-first-ingestion'
 BUDGETS = dict(max_files=10000, max_file_bytes=8388608, max_total_bytes=67108864, max_seconds=180)
@@ -83,7 +83,7 @@ def preflight():
                   authority=['README.md is a navigation entry, but its latest-state claim stops at October 25.',
                              'Dated Reports, Support component documentation and panel/AUDIT.txt provide later component evidence.',
                              'Replication, Archive and Backups are historical, not assertions of live installed state.',
-                             'NetworkSurvey-setup is a separate project; application references are historical partial projects.'],
+                             'NetworkProject-setup is a separate project; application references are historical partial projects.'],
                   ai={'usable_adapter':False,'provider_contacted':False,'model_calls':0,
                       'checks':'No provider keys in standard environment variables; no ollama, llama-server or vllm executable; no text extraction adapter installed.'})
     write(REVIEW / 'preflight.json', result)
@@ -94,7 +94,7 @@ def preflight():
 def ingest():
     pre = read(REVIEW / 'preflight.json')
     groups = pre['historical_application_groups']
-    exclusions = ['NetworkSurvey-setup'] + [p for paths in groups.values() for p in paths]
+    exclusions = ['NetworkProject-setup'] + [p for paths in groups.values() for p in paths]
     b = Brain(ROOT)
     b.config.update(BUDGETS)
     runs = []
@@ -105,7 +105,7 @@ def ingest():
             result = b.ingest(SOURCE / relative, pid, historical=True)
             pid = result['project_id']
             runs.append(dict(name=name, source=str(SOURCE/relative), historical=True, **result))
-    for name, source, excludes in [('NetworkSurvey', SOURCE/'NetworkSurvey-setup', []),
+    for name, source, excludes in [('NetworkProject', SOURCE/'NetworkProject-setup', []),
                                    ('Fedora setup', SOURCE, exclusions)]:
         result = b.ingest(source, excluded_paths=excludes)
         runs.append(dict(name=name, source=str(source), excluded_paths=excludes, historical=False, **result))

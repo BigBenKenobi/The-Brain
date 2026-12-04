@@ -32,7 +32,7 @@ remain intact pending a separate, tested retention design.
 
 ## Existing-project assessment
 
-The provided `/home/KenobiBigBen/The Brain` workspace contained no project files,
+The provided `~/The Brain` workspace contained no project files,
 code, tests, documentation or usable Git repository. Only reserved environment
 mount directories were present. No previous implementation could be verified or
 reused. The previous design is known only from the user's redirection brief;
@@ -143,7 +143,7 @@ Per-run relative path exclusions separate nested projects without copying or mov
 sources. Historical reference copies of the same named application are ingested
 chronologically under an explicitly reused UUID; the latest reference is active,
 and earlier snapshots remain accessible as stored JSON. They are not merged with
-unseen live application repositories. NetworkSurvey and Fedora setup are separate.
+unseen live application repositories. NetworkProject and Fedora setup are separate.
 The collection runner records all runs and scopes in the independent private Brain.
 Historical copies may be incomplete subsets; active retrieval does not union all
 historical snapshots. Retrieval is lexical and does not resolve conflicting dates.

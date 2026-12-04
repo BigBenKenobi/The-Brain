@@ -42,8 +42,8 @@ for pid,run in latest.items():
         'Unsupported binary/image/archive content and sensitive material are intentionally not interpreted; source reconstruction is outside the discard-and-preserve-knowledge goal.',
         'Deterministic extraction can miss implicit relationships and text outside its windows; documented tests remain claims, not fresh hardware verification.']
   if run['name']=='Fedora setup':
-   gaps.append('Delegated application and NetworkSurvey scopes have separate identities and reviews. Asset artwork, ISO and archives are disposable source materials; no full recovery objective was requested.')
-  queries=['DKMS depmod','srcversion','umask'] if run['name']=='Fedora setup' else (['cross-device wireless throughput'] if run['name']=='NetworkSurvey' else ['solution decision'])
+   gaps.append('Delegated application and NetworkProject scopes have separate identities and reviews. Asset artwork, ISO and archives are disposable source materials; no full recovery objective was requested.')
+  queries=['DKMS depmod','srcversion','umask'] if run['name']=='Fedora setup' else (['cross-device wireless throughput'] if run['name']=='NetworkProject' else ['solution decision'])
   hits={q:b.retrieve(q,pid,limit=3,max_chars=15000) for q in queries}
   # Full retained evidence for each nominated source is checked without the source tree.
   for rid in chosen:

@@ -1,6 +1,6 @@
 {
   "commit": "0f0b9bdd44fa61cef20aaee53ff26d11c8d3c8ee",
-  "pr": "https://github.com/BigBenKenobi/Tinker/pull/70",
+  "pr": "https://github.com/BigBenKenobi/Companion/pull/70",
   "scope": "test completion observation only; runtime modules unchanged",
   "reproduction": "Delayed terminal delivery: 1 failed, 5 passed at the original assertion before the wait fix",
   "after": "89 Note/Project assistant/memory tests passed in21.33s on Python3.11.18",

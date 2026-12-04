@@ -5,9 +5,9 @@
     "3.14.10": 119
   },
   "first_project_replay": "evaluations/runs/2026-11-10/replay-configuration-context/report.json",
-  "second_project_replay": "evaluations/runs/2026-11-10/tinker-configuration-context/report.json",
+  "second_project_replay": "evaluations/runs/2026-11-10/companion-configuration-context/report.json",
   "model_input_preparation": "evaluations/runs/2026-11-10/model-input-configuration/preparation-report.json",
-  "scores": "First-project current 5/5, unchanged 5/5, held-out 3/3; expanded vision remains 0/2. Tinker 2/3, 2/3, 3/5. All expected phrases remain in bounded model inputs.",
+  "scores": "First-project current 5/5, unchanged 5/5, held-out 3/3; expanded vision remains 0/2. Companion 2/3, 2/3, 3/5. All expected phrases remain in bounded model inputs.",
   "live_store_modified": false,
   "published": false,
   "sha256": {

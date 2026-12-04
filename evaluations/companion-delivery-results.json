@@ -1,5 +1,5 @@
 {
-  "repository": "BigBenKenobi/Tinker",
+  "repository": "BigBenKenobi/Companion",
   "base": "424d1b52b69147a3ff29d32b3c2721e3b1d70109",
   "commit": "6e3987dcddfcb3280707c47afec72691be0d0071",
   "branch": "codex/project-memory",
@@ -25,14 +25,14 @@
     "mode": "offscreen",
     "installed_packages": true,
     "imports": {
-      "brain": "/tmp/brain-tinker-ui-env/lib/python3.11/site-packages/brain/core.py",
-      "tinker_memory": "/tmp/brain-tinker-ui-env/lib/python3.11/site-packages/ui/project_memory.py"
+      "brain": "/tmp/brain-companion-ui-env/lib/python3.11/site-packages/brain/core.py",
+      "companion_memory": "/tmp/brain-companion-ui-env/lib/python3.11/site-packages/ui/project_memory.py"
     }
   },
   "runtime_wheel_matches_commit": true,
   "wheel_sha256": {
     "project_brain_local-0.1.0-py3-none-any.whl": "2a0d0216e12f9d7cad8235247007a0f242cae06f9f96f294cdc4f1b14b949087",
-    "tinker-0.1.0-py3-none-any.whl": "d4280444c3db53c1825ab4914c054f3e30869542888ed343a8cb9efd48258033"
+    "companion-0.1.0-py3-none-any.whl": "d4280444c3db53c1825ab4914c054f3e30869542888ed343a8cb9efd48258033"
   },
   "bundle_verified": true,
   "unrelated_worktree_changes_included": false,
@@ -42,7 +42,7 @@
     "No real model inference or owner resumption measurement.",
     "No merge or deployment."
   ],
-  "pr": "https://github.com/BigBenKenobi/Tinker/pull/70",
+  "pr": "https://github.com/BigBenKenobi/Companion/pull/70",
   "remote_base": "eb8ec7f0ac607cc25affa58730ae2fccad7801e6",
   "merge_tree_conflict_check": "clean",
   "hosted_run": 42802654326,
@@ -81,7 +81,7 @@
     "result": "Same Note-chat token assertion; 1838 passed, 1 failed"
   },
   "current_head": "a11d51f4684a657392061579464cca1bd8100dea",
-  "followup_receipt": "evaluations/tinker-note-wait-results.json",
+  "followup_receipt": "evaluations/companion-note-wait-results.json",
   "previous_head_hosted": {
     "run": 42805111608,
     "conclusion": "success",

@@ -18,7 +18,29 @@ STORE_VERSION = 4
 EXTRACTOR = 'deterministic-4'
 EXCLUDED = {'.git', 'node_modules', '__pycache__', '.venv', 'venv', 'dist', 'build', '.cache', '.pytest_cache', 'target'}
 TEXT = {'.md', '.rst', '.txt', '.py', '.js', '.ts', '.tsx', '.jsx', '.json', '.toml', '.yaml', '.yml', '.ini', '.cfg', '.rs', '.go', '.java', '.c', '.h', '.cpp', '.cs', '.sh', '.sql', '.conf', '.config', '.service', '.timer', '.target', '.desktop', '.rules', '.container', '.widget', '.menu', '.theme', '.dirs', '.list', '.log', '.stderr', '.patch', '.xml', '.ui', '.css', '.html', '.swift', '.plist', '.xcprivacy', '.pbxproj', '.xcscheme', '.sha256', '.tsv'}
-SECRET = re.compile(r'-----BEGIN .*PRIVATE KEY|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|\b(?:sk-|ghp_)[A-Za-z0-9_-]{16,}|(?:password|secret|api[_-]?key|access[_-]?token)[\"\']?\s*[=:]\s*[\"\']?[^\s\"\']{4,}', re.I)
+SECRET = re.compile('|'.join((
+    r'-----BEGIN .*PRIVATE KEY',
+    r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
+    # Provider-issued tokens with recognisable prefixes.
+    r'\b(?:sk-|ghp_)[A-Za-z0-9_-]{16,}',
+    r'\bgh[ousr]_[A-Za-z0-9]{20,}',
+    r'\bgithub_pat_[A-Za-z0-9_]{20,}',
+    r'\bglpat-[A-Za-z0-9_-]{20,}',
+    r'\bxox[abposr]-[A-Za-z0-9-]{10,}',
+    r'\bAIza[0-9A-Za-z_-]{35}',
+    r'\b[rs]k_(?:live|test)_[A-Za-z0-9]{16,}',
+    r'\bnpm_[A-Za-z0-9]{36}\b',
+    r'\bhf_[A-Za-z0-9]{30,}',
+    # JSON Web Tokens, bearer credentials and passwords embedded in URLs.
+    r'\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}',
+    r'(?-i:Bearer)\s+(?=[A-Za-z0-9._~+/-]*\d)[A-Za-z0-9._~+/-]{16,}',
+    r'\b[a-z][a-z0-9+.-]*://[^\s/:@"\'<>]+:[^\s/@"\'<>]{3,}@',
+    # Assignments to credential-named keys.
+    r'(?:password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|refresh[_-]?token)[\"\']?\s*[=:]\s*[\"\']?[^\s\"\']{4,}',
+    # Bare "token"/"private_key" keys only with a quoted, token-shaped literal, so code such as
+    # `token = next_token()` is not mistaken for a credential.
+    r'(?:token|private[_-]?key)[\"\']?\s*[=:]\s*[\"\'][A-Za-z0-9_\-.+/=]{12,}[\"\']',
+)), re.I)
 STOP = set('the and for with from this that into using a an to of in is on or as be by it'.split())
 
 def digest(data):
@@ -46,10 +68,12 @@ def read(path):
 
 def write(path, value):
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     tmp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
     try:
-        with tmp.open('w') as f:
+        # Store files hold private excerpts: owner-only, whatever the caller's umask.
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'w') as f:
             json.dump(value, f, indent=2, sort_keys=True)
             f.write('\n')
             f.flush()
@@ -91,12 +115,15 @@ def _approval_covers_record(approval, record):
 def initialize(root):
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    # mkdir leaves an existing folder's mode alone; a store must not be readable by others.
+    if root.stat().st_uid == os.getuid() and stat.S_IMODE(root.stat().st_mode) & 0o077:
+        root.chmod(0o700)
     if not (root / 'config.json').exists():
         write(root / 'config.json', {'schema_version': STORE_VERSION, 'max_files': 10000, 'max_file_bytes': 262144, 'max_total_bytes': 16777216, 'max_seconds': 60, 'review_days': 365, 'ai': {'provider': None, 'model': None, 'enabled': False}})
     if not (root / 'registry.json').exists():
         write(root / 'registry.json', {'schema_version': VERSION, 'projects': {}})
     for name in ('projects', 'shared', 'archives'):
-        (root / name).mkdir(exist_ok=True)
+        (root / name).mkdir(exist_ok=True, mode=0o700)
     return {'brain': str(root), 'schema_version': read(root / 'config.json')['schema_version']}
 
 class CaptureDeadlineExceeded(TimeoutError):

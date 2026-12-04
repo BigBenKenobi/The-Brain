@@ -41,7 +41,7 @@
   "published": false,
   "artifacts": [
     "evaluations/runs/2026-11-10/replay-qualification/report.json",
-    "evaluations/runs/2026-11-10/tinker-qualification/report.json",
+    "evaluations/runs/2026-11-10/companion-qualification/report.json",
     "evaluations/runs/2026-11-10/model-input-qualification/preparation-report.json"
   ],
   "sha256": {
@@ -50,7 +50,7 @@
   },
   "limitations": [
     "Lexical caveats and quote attribution do not establish semantic interpretation or acceptance.",
-    "Other Tinker qualification and connectivity misses remain.",
+    "Other Companion qualification and connectivity misses remain.",
     "No model inference, release deployment or native owner acceptance."
   ]
 }

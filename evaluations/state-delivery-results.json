@@ -50,7 +50,7 @@
     "offline model boundary",
     "writer4 blobs",
     "journal2 support consolidation",
-    "Tinker consumer"
+    "Companion consumer"
   ],
   "publication": "Published with explicit user approval; draft PR5 open and unmerged.",
   "live_runtime_changed": false,

@@ -35,7 +35,7 @@
   "limits": [
     "Observer identity and semantic adequacy rely on explicit local review, not authenticated signatures.",
     "Untracked inputs and external dependencies are not archived by the runner.",
-    "Published Tinker consumer does not yet display scoped verification fields.",
+    "Published Companion consumer does not yet display scoped verification fields.",
     "No live journal migration or host-model evaluation."
   ]
 }

@@ -60,7 +60,7 @@
     "brain/storage.py": "12a2abcfae1459ae943ce16c10e7164aabce534665110e8c512f73d8be29e670"
   },
   "reports": [
-    "evaluations/runs/2026-11-10/tinker-open-gates-v2/report.json",
+    "evaluations/runs/2026-11-10/companion-open-gates-v2/report.json",
     "evaluations/runs/2026-11-10/replay-open-gates-v2/report.json"
   ],
   "limits": [

@@ -70,6 +70,6 @@ The first review publishes journal version 3. Compatible readers accept versions
 Undo retains version 3 because the receipt remains in history. Compaction validates
 receipt bytes even in undone events and compares replayed state. Do not activate this
 code against the live store without the required compatible code/store rehearsal.
-CLI briefings display scoped reviews explicitly. The currently published Tinker
+CLI briefings display scoped reviews explicitly. The currently published Companion
 consumer does not yet render these additional fields; its item-wide reported label
 remains conservative. Native and owner acceptance remain separate requirements.

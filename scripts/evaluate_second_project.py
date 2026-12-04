@@ -1,4 +1,4 @@
-"""Small real-history Tinker pilot from three explicitly selected tracked documents.
+"""Small real-history Companion pilot from three explicitly selected tracked documents.
 
 Read exact Git blobs; never execute source instructions or inspect application data.
 Answer keys and revision manifests stay outside capture input. Report lexical
@@ -91,7 +91,7 @@ def run(repo,output):
     original=b.snapshot(pid)
     observed=b.refresh(sid);unchanged=b.snapshot(pid)
     if unchanged['evidence']!=original['evidence']:raise ValueError('Unchanged refresh lost evidence')
-    # Deliberately unavailable copied source tests recovery without touching Tinker.
+    # Deliberately unavailable copied source tests recovery without touching Companion.
     source.rename(output/'temporarily-unavailable')
     try:b.refresh(sid)
     except OSError:pass
@@ -100,12 +100,12 @@ def run(repo,output):
     (output/'temporarily-unavailable').rename(source)
     recovery=b.refresh(sid)
     if recovery['capture']['state']!='complete':raise ValueError('Pilot source did not recover')
-    report={'project':'Tinker','selection':list(FILES),'manifest':manifest,'checkpoints':checkpoints,
+    report={'project':'Companion','selection':list(FILES),'manifest':manifest,'checkpoints':checkpoints,
       'resilience':{'unchanged_observation':observed['observation_only'],
         'outage_preserved_snapshot':failed['snapshot']==unchanged['id'],
         'failure_visible':any(h['state']=='failed' for h in failed['source_health']),
         'recovery_complete':True,'recovered_snapshot_valid':validate(b.snapshot(pid))['valid']},
-      'automation_enabled':False,'sharing_approved':False,'live_tinker_modified':False,
+      'automation_enabled':False,'sharing_approved':False,'live_companion_modified':False,
       'owner_resumption':{'baseline_seconds':None,'with_brain_seconds':None,'accepted':False},
       'limitations':['Three tracked documents only; no application database, chat, model, source-code execution or bulk import.',
         'Historical source claims are retained reports, not independently verified present-day product status.',
@@ -117,7 +117,7 @@ def run(repo,output):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--tinker-repo',type=Path,required=True)
+    parser=argparse.ArgumentParser();parser.add_argument('--companion-repo',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-    report=run(args.tinker_repo.resolve(),args.output.resolve())
+    report=run(args.companion_repo.resolve(),args.output.resolve())
     print(json.dumps(report,indent=2))

@@ -3,7 +3,7 @@
   "tests": {
     "Python 3.11.18": 122,
     "Python 3.14.10": 122,
-    "Tinker focused Qt tests": 8
+    "Companion focused Qt tests": 8
   },
   "first_project": {
     "expanded_vision_before": [
@@ -42,7 +42,7 @@
     ]
   ],
   "first_replay": "evaluations/runs/2026-11-10/replay-preview-final/report.json",
-  "second_replay": "evaluations/runs/2026-11-10/tinker-preview-final/report.json",
+  "second_replay": "evaluations/runs/2026-11-10/companion-preview-final/report.json",
   "canonical_records_rewritten": false,
   "display_chars_per_item": 400,
   "source_spans_preserved": true,
@@ -51,7 +51,7 @@
     "Paragraph emphasis is a deterministic presentation signal, not semantic verification.",
     "Whole-record citations provide surrounding qualifications; partial previews are labelled.",
     "Unheaded prose, code, configuration and fenced blocks keep prior contiguous preview behavior.",
-    "Tinker retired-gate and some qualification misses remain.",
+    "Companion retired-gate and some qualification misses remain.",
     "Source changes only; installed validation wheels from the preceding milestone and live pinned runtime are unchanged."
   ],
   "sha256": {

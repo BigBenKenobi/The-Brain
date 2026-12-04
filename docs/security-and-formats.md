@@ -15,7 +15,10 @@ individual contents are not inventoried. Hidden files are not automatically safe
 
 Filename checks exclude environment files, keys, credentials and secret-named
 files. Content checks omit an entire file if it resembles private keys, common
-access tokens or password/secret assignments. No rejected content or content hash
+provider tokens (AWS, OpenAI/Anthropic, GitHub, GitLab, Slack, Google, Stripe,
+npm, Hugging Face), JSON Web Tokens, bearer credentials, passwords embedded in
+URLs, or password/secret/token assignments. `tests/test_secret_detection.py`
+lists the shapes covered and the ordinary code and prose that must not match. No rejected content or content hash
 is retained. Reports retain relative filenames and omission reasons; filenames
 and source directory locations may themselves be sensitive. These heuristics can
 miss secrets, personal information and proprietary content, and can omit harmless
@@ -23,7 +26,10 @@ examples. Accepted files are retained in full as evidence even though extraction
 is bounded; this is intentional for provenance, not a promise of minimal retention.
 
 The Brain is local and private by policy, not encrypted or access-controlled per
-user. A newly created root has mode 0700; existing root permissions are preserved.
+user. `init` sets the store root to mode 0700, including an existing folder you
+own that was group or world accessible; rerun `init` on older stores to tighten
+them. Store files are written with mode 0600 and new store folders with 0700,
+whatever the process umask.
 No network calls or model submission occur. Do not use this version as a DLP
 boundary for hostile or highly sensitive repositories. Sharing approval is a human
 assertion of permission and applicability; there is no organizational ACL service.

@@ -1,7 +1,7 @@
 {
   "inference_run": false,
   "model_selected": false,
-  "source_corpus": "/home/KenobiBigBen/Documents/The Brain/evaluations/runs/2026-11-10/baseline",
+  "source_corpus": "~/Documents/The Brain/evaluations/runs/2026-11-10/baseline",
   "checkpoints": {
     "01-main": {
       "input_sha256": "218557ac6053ff92e477094a4d9c113fe187c7e2685266b9daf2eda51ddecf1f",
